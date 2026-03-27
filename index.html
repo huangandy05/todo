@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>My tasks</h1>
+      </header>
+
+      <section>
+        <div id="empty-state" class="empty-state">
+          <p>No sections yet. Add one below.</p>
+        </div>
+        <div id="sections" class="sections" aria-live="polite"></div>
+        <div class="footer-action">
+          <button id="open-section-modal" class="add-section-button" type="button">
+            Add section
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title">Add item</h2>
+          <button class="icon-button modal-close" type="button" aria-label="Close" data-close-modal>
+            ×
+          </button>
+        </div>
+        <form id="modal-form" class="modal-form">
+          <label class="sr-only" for="modal-input">Title</label>
+          <input
+            id="modal-input"
+            name="title"
+            type="text"
+            maxlength="100"
+            autocomplete="off"
+            required
+          />
+          <button id="modal-submit" type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <template id="section-template">
+      <article class="section-card">
+        <div class="section-header">
+          <h2 class="section-name"></h2>
+          <div class="section-actions">
+            <button class="icon-button add-task-button" type="button" aria-label="Add task">+</button>
+            <button class="icon-button section-menu-button" type="button" aria-label="Section options">
+              ...
+            </button>
+          </div>
+        </div>
+        <div class="section-tools" hidden>
+          <button class="section-delete-button" type="button">Delete section</button>
+        </div>
+        <ul class="task-list"></ul>
+      </article>
+    </template>
+
+    <template id="task-template">
+      <li class="task-item">
+        <div class="swipe-background" aria-hidden="true">Delete</div>
+        <label class="task-label">
+          <input class="task-toggle" type="checkbox" />
+          <span class="task-text"></span>
+        </label>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
